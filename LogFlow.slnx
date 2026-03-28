@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LogFlow.Client/LogFlow.Client.csproj" />
+    <Project Path="src/LogFlow.Server/LogFlow.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LogFlow.Client.Tests/LogFlow.Client.Tests.csproj" />
+    <Project Path="tests/LogFlow.Server.Tests/LogFlow.Server.Tests.csproj" />
+  </Folder>
+</Solution>

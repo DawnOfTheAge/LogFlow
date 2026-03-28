@@ -1,0 +1,6 @@
+@LogFlow.Server_HostAddress = http://localhost:5250
+
+GET {{LogFlow.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

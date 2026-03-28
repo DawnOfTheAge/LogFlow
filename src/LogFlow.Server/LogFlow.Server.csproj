@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <RuntimeIdentifiers>win-x64;linux-x64;osx-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.*" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.*" />
+    <PackageReference Include="Ulid" Version="1.*" />
+    <PackageReference Include="Serilog.AspNetCore" Version="8.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Storage\Migrations\*.sql" />
+  </ItemGroup>
+
+  <Target Name="BuildFrontend" BeforeTargets="Build" Condition="Exists('..\LogFlow.Web\package.json')">
+    <Exec Command="npm run build" WorkingDirectory="..\LogFlow.Web" />
+  </Target>
+
+  <ItemGroup>
+    <Content Include="..\LogFlow.Web\dist\**" CopyToOutputDirectory="PreserveNewest"
+             Link="wwwroot\%(RecursiveDir)%(Filename)%(Extension)"
+             Condition="Exists('..\LogFlow.Web\dist')" />
+  </ItemGroup>
+
+</Project>
