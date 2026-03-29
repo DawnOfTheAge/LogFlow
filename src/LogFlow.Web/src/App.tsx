@@ -9,26 +9,27 @@ import { TagBrowser } from './components/TagBrowser';
 import { LogTable } from './components/LogTable';
 import { LogDetail } from './components/LogDetail';
 import { LiveTail } from './components/LiveTail';
+import { ColorSettings } from './components/ColorSettings';
 
 const queryClient = new QueryClient();
 
 function AppContent() {
-  const { query, selectedEvent, setSelectedEvent } = useLogStore();
+  const { query, selectedEvent, setSelectedEvent, toggleSettings } = useLogStore();
   const { data } = useLogs(query);
 
   return (
     <div style={{
       display: 'flex', flexDirection: 'column', height: '100vh',
-      background: '#0d0d1a', color: '#c8c8e0',
+      background: 'var(--lf-bg)', color: 'var(--lf-fg)',
     }}>
       <StatsBar />
       <SearchBar />
       <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
         {/* Sidebar */}
         <div style={{
-          width: 220, borderRight: '1px solid #2a2a4a',
+          width: 220, borderRight: '1px solid var(--lf-border)',
           overflowY: 'auto', flexShrink: 0,
-          background: '#10102a',
+          background: 'var(--lf-bg-input)',
         }}>
           <TagBrowser />
         </div>
@@ -47,6 +48,20 @@ function AppContent() {
       {selectedEvent && (
         <LogDetail event={selectedEvent} onClose={() => setSelectedEvent(null)} />
       )}
+
+      <ColorSettings />
+
+      <button
+        onClick={toggleSettings}
+        title="Configure colors and theme"
+        style={{
+          position: 'fixed', bottom: 16, right: 16, zIndex: 50,
+          background: 'var(--lf-bg-alt)', border: '1px solid var(--lf-border)', borderRadius: 8,
+          color: 'var(--lf-fg-muted)', padding: '8px 12px', cursor: 'pointer', fontSize: 13,
+        }}
+      >
+        Settings
+      </button>
     </div>
   );
 }

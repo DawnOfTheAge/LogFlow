@@ -11,7 +11,7 @@ export function LiveTail() {
     <div>
       <div style={{
         display: 'flex', alignItems: 'center', gap: 10,
-        padding: '8px 16px', borderBottom: '1px solid #2a2a4a',
+        padding: '8px 16px', borderBottom: '1px solid var(--lf-border)',
       }}>
         <button
           onClick={toggleLiveTail}

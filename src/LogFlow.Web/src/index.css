@@ -1,3 +1,14 @@
+:root {
+  --lf-bg: #0d0d1a;
+  --lf-bg-alt: #1a1a2e;
+  --lf-bg-input: #10102a;
+  --lf-fg: #c8c8e0;
+  --lf-fg-muted: #8888aa;
+  --lf-fg-bright: #e0e0ff;
+  --lf-border: #2a2a4a;
+  --lf-accent: #3b82f6;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -6,8 +17,8 @@
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: #0d0d1a;
-  color: #c8c8e0;
+  background: var(--lf-bg);
+  color: var(--lf-fg);
   overflow: hidden;
 }
 
@@ -21,11 +32,11 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0d0d1a;
+  background: var(--lf-bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2a2a4a;
+  background: var(--lf-border);
   border-radius: 4px;
 }
 

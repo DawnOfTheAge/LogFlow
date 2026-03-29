@@ -1,18 +1,17 @@
 import type { LogLevel } from '../api/types';
 import { useLogStore } from '../store/logStore';
-import { LEVEL_COLORS } from './LogRow';
 
 const LEVELS: LogLevel[] = ['Trace', 'Debug', 'Information', 'Warning', 'Error', 'Fatal'];
 
 export function SeverityFilter() {
-  const { query, toggleLevel } = useLogStore();
+  const { query, toggleLevel, levelColors } = useLogStore();
   const active = query.levels ?? [];
 
   return (
     <div style={{ display: 'flex', gap: 4, padding: '8px 16px' }}>
       {LEVELS.map((level) => {
         const isActive = active.includes(level);
-        const color = LEVEL_COLORS[level] || '#888';
+        const color = levelColors[level] || '#888';
         return (
           <button
             key={level}

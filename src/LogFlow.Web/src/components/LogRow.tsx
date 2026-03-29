@@ -1,14 +1,6 @@
 import { format } from 'date-fns';
 import type { LogEvent } from '../api/types';
-
-export const LEVEL_COLORS: Record<string, string> = {
-  Trace:       '#6b7280',
-  Debug:       '#3b82f6',
-  Information: '#10b981',
-  Warning:     '#f59e0b',
-  Error:       '#ef4444',
-  Fatal:       '#7c3aed',
-};
+import { useLogStore } from '../store/logStore';
 
 interface Props {
   event: LogEvent;
@@ -17,7 +9,8 @@ interface Props {
 }
 
 export function LogRow({ event, selected, onClick }: Props) {
-  const color = LEVEL_COLORS[event.level] || '#888';
+  const levelColors = useLogStore((s) => s.levelColors);
+  const color = levelColors[event.level] || '#888';
   const ts = format(new Date(event.timestamp), 'HH:mm:ss.SSS');
 
   return (
@@ -28,8 +21,8 @@ export function LogRow({ event, selected, onClick }: Props) {
         gap: 10,
         padding: '6px 16px',
         cursor: 'pointer',
-        background: selected ? '#1e1e3a' : 'transparent',
-        borderBottom: '1px solid #1a1a2e',
+        background: selected ? 'var(--lf-bg-alt)' : 'transparent',
+        borderBottom: '1px solid var(--lf-bg-input)',
         alignItems: 'flex-start',
         fontSize: 13,
         fontFamily: 'monospace',
@@ -48,21 +41,21 @@ export function LogRow({ event, selected, onClick }: Props) {
       }}>
         {event.level.substring(0, 3).toUpperCase()}
       </span>
-      <span style={{ color: '#6b7280', flexShrink: 0, width: 90 }}>{ts}</span>
+      <span style={{ color: 'var(--lf-fg-muted)', flexShrink: 0, width: 90 }}>{ts}</span>
       {event.source && (
-        <span style={{ color: '#6b82b6', flexShrink: 0, maxWidth: 120, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        <span style={{ color: 'var(--lf-accent)', flexShrink: 0, maxWidth: 120, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {event.source}
         </span>
       )}
-      <span style={{ color: '#c8c8e0', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+      <span style={{ color: 'var(--lf-fg)', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
         {event.message}
       </span>
       {event.tags && event.tags.length > 0 && (
         <span style={{ display: 'flex', gap: 3, flexShrink: 0 }}>
           {event.tags.slice(0, 3).map((tag) => (
             <span key={tag} style={{
-              background: '#1a1a3e',
-              color: '#7777bb',
+              background: 'var(--lf-bg-alt)',
+              color: 'var(--lf-fg-muted)',
               padding: '1px 6px',
               borderRadius: 8,
               fontSize: 10,

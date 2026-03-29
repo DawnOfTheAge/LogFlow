@@ -5,7 +5,7 @@ export function SortControls() {
 
   return (
     <div style={{ display: 'flex', gap: 8, padding: '0 16px 8px', alignItems: 'center', fontSize: 13 }}>
-      <label style={{ color: '#8888aa' }}>Sort:</label>
+      <label style={{ color: 'var(--lf-fg-muted)' }}>Sort:</label>
       <select
         value={query.sortBy ?? 'timestamp'}
         onChange={(e) => setQuery({ sortBy: e.target.value as 'timestamp' | 'level' | 'source' })}
@@ -19,9 +19,9 @@ export function SortControls() {
         onClick={() => setQuery({ sortDir: query.sortDir === 'asc' ? 'desc' : 'asc' })}
         style={{
           background: 'transparent',
-          border: '1px solid #333',
+          border: '1px solid var(--lf-border)',
           borderRadius: 4,
-          color: '#a0a0c0',
+          color: 'var(--lf-fg-muted)',
           padding: '4px 10px',
           cursor: 'pointer',
           fontSize: 13,
@@ -34,10 +34,10 @@ export function SortControls() {
 }
 
 const selectStyle: React.CSSProperties = {
-  background: '#0d0d1a',
-  border: '1px solid #333',
+  background: 'var(--lf-bg)',
+  border: '1px solid var(--lf-border)',
   borderRadius: 4,
-  color: '#e0e0ff',
+  color: 'var(--lf-fg-bright)',
   padding: '4px 8px',
   fontSize: 13,
 };

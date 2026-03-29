@@ -24,7 +24,7 @@ export function SearchBar() {
   return (
     <div style={{
       display: 'flex', gap: 8, padding: '8px 16px',
-      background: '#16162a', borderBottom: '1px solid #2a2a4a',
+      background: 'var(--lf-bg-input)', borderBottom: '1px solid var(--lf-border)',
       flexWrap: 'wrap', alignItems: 'center',
     }}>
       <input
@@ -58,7 +58,7 @@ export function SearchBar() {
         title="To"
       />
       <button onClick={apply} style={btnStyle}>Search</button>
-      <button onClick={() => { resetQuery(); setText(''); setSource(''); setFrom(''); setTo(''); }} style={{ ...btnStyle, background: '#333' }}>
+      <button onClick={() => { resetQuery(); setText(''); setSource(''); setFrom(''); setTo(''); }} style={{ ...btnStyle, background: 'var(--lf-bg-alt)' }}>
         Clear
       </button>
     </div>
@@ -66,10 +66,10 @@ export function SearchBar() {
 }
 
 const inputStyle: React.CSSProperties = {
-  background: '#0d0d1a',
-  border: '1px solid #333',
+  background: 'var(--lf-bg)',
+  border: '1px solid var(--lf-border)',
   borderRadius: 4,
-  color: '#e0e0ff',
+  color: 'var(--lf-fg-bright)',
   padding: '6px 10px',
   fontSize: 13,
   flex: 1,
@@ -77,7 +77,7 @@ const inputStyle: React.CSSProperties = {
 };
 
 const btnStyle: React.CSSProperties = {
-  background: '#3b82f6',
+  background: 'var(--lf-accent)',
   border: 'none',
   borderRadius: 4,
   color: '#fff',

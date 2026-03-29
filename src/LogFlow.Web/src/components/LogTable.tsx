@@ -54,8 +54,8 @@ export function LogTable({ events, total }: Props) {
       {/* Pagination */}
       <div style={{
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-        padding: '8px 16px', borderTop: '1px solid #2a2a4a',
-        fontSize: 13, color: '#8888aa',
+        padding: '8px 16px', borderTop: '1px solid var(--lf-border)',
+        fontSize: 13, color: 'var(--lf-fg-muted)',
       }}>
         <span>{total.toLocaleString()} results</span>
         <div style={{ display: 'flex', gap: 8 }}>
@@ -81,10 +81,10 @@ export function LogTable({ events, total }: Props) {
 }
 
 const pageBtnStyle: React.CSSProperties = {
-  background: '#1a1a2e',
-  border: '1px solid #333',
+  background: 'var(--lf-bg-alt)',
+  border: '1px solid var(--lf-border)',
   borderRadius: 4,
-  color: '#a0a0c0',
+  color: 'var(--lf-fg-muted)',
   padding: '4px 12px',
   cursor: 'pointer',
   fontSize: 12,

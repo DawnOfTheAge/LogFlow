@@ -10,7 +10,7 @@ export function TagBrowser() {
     return (
       <div style={containerStyle}>
         <h3 style={headerStyle}>Tags</h3>
-        <p style={{ color: '#666', fontSize: 12, padding: '0 8px' }}>No tags yet</p>
+        <p style={{ color: 'var(--lf-fg-muted)', fontSize: 12, padding: '0 8px' }}>No tags yet</p>
       </div>
     );
   }
@@ -26,9 +26,9 @@ export function TagBrowser() {
               key={tag}
               onClick={() => isActive ? removeTag(tag) : addTag(tag)}
               style={{
-                background: isActive ? '#3b82f6' : '#1a1a2e',
-                color: isActive ? '#fff' : '#8888cc',
-                border: '1px solid #2a2a4a',
+                background: isActive ? 'var(--lf-accent)' : 'var(--lf-bg-alt)',
+                color: isActive ? '#fff' : 'var(--lf-fg-muted)',
+                border: '1px solid var(--lf-border)',
                 borderRadius: 12,
                 padding: '3px 10px',
                 fontSize: 11,
@@ -45,12 +45,12 @@ export function TagBrowser() {
 }
 
 const containerStyle: React.CSSProperties = {
-  borderBottom: '1px solid #2a2a4a',
+  borderBottom: '1px solid var(--lf-border)',
   paddingBottom: 4,
 };
 
 const headerStyle: React.CSSProperties = {
-  color: '#8888cc',
+  color: 'var(--lf-fg-muted)',
   fontSize: 12,
   fontWeight: 600,
   textTransform: 'uppercase',
